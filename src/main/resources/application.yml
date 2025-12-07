@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sgshs_db
+    username: sgshs
+    password: sgshs_pass
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  jackson:
+    mapper:
+      accept-case-insensitive-enums: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: 8080
+
+jwt:
+  secret: TG93n5F3jv4C7Px9Q2sR8mFwZ0kB1uYdG6hK3tNpV3eQ8rL9xT1zU5wM2hA4sD7
+  expiration: 3600000
+

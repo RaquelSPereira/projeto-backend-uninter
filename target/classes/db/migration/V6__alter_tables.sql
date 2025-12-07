@@ -1,0 +1,5 @@
+ALTER TABLE exame
+ADD Dat Boolean DEFAULT false,
+ADD data DATE DEFAULT NULL,
+ADD hora TIME DEFAULT NULL;
+

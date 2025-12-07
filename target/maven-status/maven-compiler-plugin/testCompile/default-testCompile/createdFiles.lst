@@ -1,0 +1,6 @@
+br\com\sgshs\service\ExameServiceTest.class
+br\com\sgshs\service\ReceitaServiceTest.class
+br\com\sgshs\service\ConsultaServiceTest.class
+br\com\sgshs\service\PacienteServiceTest.class
+br\com\sgshs\service\ProfissionalServiceTest.class
+br\com\sgshs\service\ProntuarioServiceTest.class
