@@ -130,37 +130,69 @@ O sistema possui três perfis:
 
 | Método | Endpoint | Descrição |
 |--------|----------|-----------|
-| POST | `/api/auth/register` | Criar usuário (somente ADMIN) |
+| POST | `/api/auth/register/paciente` | Registrar usuário com a permissão de paciente |
+| POST | `/api/auth/register` | Criar usuário como administrador ou profissional(somente ADMIN) |
 | POST | `/api/auth/login` | Login e geração de token |
 
 ### 🧑‍⚕️ Pacientes
 
-| Método | Endpoint | Permissão |
-|--------|----------|-----------|
-| POST | `/api/pacientes` | ADMIN |
-| GET | `/api/pacientes/{id}` | Autenticado |
-| GET | `/api/pacientes` | Autenticado |
-| PUT | `/api/pacientes/{id}` | ADMIN |
-| DELETE | `/api/pacientes/{id}` | ADMIN |
+| Método | Endpoint | Permissão | Descrição |
+|--------|----------|-----------|-----------|
+| POST | `/api/pacientes` | ADMIN, PROFISSIONAL, PACIENTE | Criar paciente |
+| GET | `/api/pacientes/{id}` | ADMIN, PROFISSIONAL | Buscar paciente por ID |
+| GET | `/api/pacientes` | ADMIN, PROFISSIONAL | Listar todos pacientes |
+| PUT | `/api/pacientes/{id}` | PACIENTE, PROFISSIONAL | Atualizar registro do paciente |
 
 ### 👨‍⚕️ Profissionais de Saúde
 
-| Método | Endpoint | Permissão |
-|--------|----------|-----------|
-| POST | `/api/profissionais` | ADMIN |
-| GET | `/api/profissionais` | Autenticado |
-| GET | `/api/profissionais/{id}` | Autenticado |
-| PUT | `/api/profissionais/{id}` | ADMIN |
-| DELETE | `/api/profissionais/{id}` | ADMIN |
+| Método | Endpoint | Permissão | Descrição |
+|--------|----------|-----------|-----------|
+| POST | `/api/profissionais` | ADMIN, PROFISSIONAL | Criar profissional |
+| GET | `/api/profissionais` | ADMIN | Listar todos os profissionais |
+| PUT | `/api/profissionais/{id}` | ADMIN, PROFISSIONAL | Atualizar registro do profissional |
+| DELETE | `/api/profissionais/{id}` | ADMIN | Deletar profissional |
+| GET | `/api/profissionais/{area}` | Todas as roles | Buscar por área de atuação |
+| PATCH | `/api/profissionais/{id}` | ADMIN | Ativar ou desativar profissional |
 
 ### 📅 Consultas
 
-| Método | Endpoint | Permissão |
-|--------|----------|-----------|
-| GET | `/api/consultas` | Todos com login |
-| POST | `/api/consultas` | ADMIN, PROFISSIONAL |
-| PUT | `/api/consultas/{id}` | ADMIN, PROFISSIONAL |
-| DELETE | `/api/consultas/{id}` | ADMIN |
+| Método | Endpoint | Permissão | Descrição |
+|--------|----------|-----------|-----------|
+| POST | `/api/consultas` | Todas as roles | Marcar consulta |
+| GET | `/api/consultas/{id}` | ADMIN, PROFISSIONAL | Buscar consulta por ID |
+| GET | `/api/consultas` | ADMIN, PROFISSIONAL | Lista todas as consultas |
+| GET | `/api/consultas/paciente/{cpf}` | Todas as roles | Buscar consulta para determinado paciente |
+| PUT | `/api/consultas/{id}` | ADMIN, PROFISSIONAL | Atualizar consulta |
+| DELETE | `/api/consultas/{id}` | ADMIN, PROFISSIONAL | Deletar consulta |
+
+### 📅 Exame
+
+| Método | Endpoint | Permissão | Descrição |
+|--------|----------|-----------|-----------|
+| POST | `/api/exames` |Todas as roles | Marcar um exame |
+| GET | `/api/exames/{id}` | ADMIN, PROFISSIONAL | Buscar exame por ID |
+| GET | `/api/exames` | ADMIN, PROFISSIONAL | Lista todas os exames |
+| GET | `/api/exames/paciente/{cpf}` | Todas as roles | Buscar exame para determinado paciente |
+| PUT | `/api/exames/{id}` | ADMIN, PROFISSIONAL | Atualizar exame |
+| DELETE | `/api/exames/{id}` | ADMIN, PROFISSIONAL | Deletar exame |
+
+### 📅 Prontuário
+
+| Método | Endpoint | Permissão | Descrição |
+|--------|----------|-----------|-----------|
+| POST | `/api/prontuario` |ADMIN, PROFISSIONAL | Criar um prontuário |
+| GET | `/api/prontuario/{id}` | ADMIN, PROFISSIONAL | Buscar prontuário por ID |
+| GET | `/api/prontuario` | ADMIN, PROFISSIONAL | Lista todas os prontuários |
+| PUT | `/api/prontuario/{id}` | ADMIN, PROFISSIONAL | Atualizar prontuários |
+
+### 📅 Receita
+
+| Método | Endpoint | Permissão | Descrição |
+|--------|----------|-----------|-----------|
+| POST | `/api/receita` |ADMIN, PROFISSIONAL | Criar uma receita |
+| GET | `/api/receita/{id}` | ADMIN, PROFISSIONAL | Buscar receita por ID |
+| GET | `/api/receita` | ADMIN, PROFISSIONAL | Lista todas as receitas |
+| PUT | `/api/receita/{id}` | ADMIN, PROFISSIONAL | Atualizar receita |
 
 ## 🧪 Testes
 
