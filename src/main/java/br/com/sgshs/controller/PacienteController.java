@@ -78,7 +78,7 @@ public class PacienteController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyRole('ADMIN', 'PROFISSIONAL')")
+    @PreAuthorize("hasAnyRole('PACIENTE','ADMIN')")
     @Operation(
             summary = "Atualizar paciente",
             description = "Atualiza os dados de um paciente pelo ID",

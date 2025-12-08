@@ -24,7 +24,7 @@ public class ExameController {
     }
 
     @PostMapping
-    @PreAuthorize("hasAnyRole('ADMIN', 'PROFISSIONAL')")
+    @PreAuthorize("hasAnyRole('ADMIN', 'PROFISSIONAL', 'PACIENTE')")
     @Operation(summary = "Cria um novo exame")
     public ResponseEntity<Exame> criar(@RequestBody ExameDTO exame) {
         var novoExame = exameService.criar(exame);

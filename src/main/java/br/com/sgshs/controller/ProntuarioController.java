@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -26,6 +27,7 @@ public class ProntuarioController {
     }
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('ADMIN','PROFISSIONAL')")
     @Operation(
             summary = "Criar um prontuário",
             description = "Cria um novo prontuário para o paciente",
@@ -43,6 +45,7 @@ public class ProntuarioController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','PROFISSIONAL')")
     @Operation(
             summary = "Buscar prontuário por ID",
             description = "Retorna um prontuário específico pelo seu identificador",
@@ -60,6 +63,7 @@ public class ProntuarioController {
     }
 
     @GetMapping
+    @PreAuthorize("hasAnyRole('ADMIN','PROFISSIONAL')")
     @Operation(
             summary = "Listar prontuários",
             description = "Retorna todos os prontuários cadastrados",
@@ -76,6 +80,7 @@ public class ProntuarioController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','PROFISSIONAL')")
     @Operation(
             summary = "Atualizar prontuário",
             description = "Atualiza os dados de um prontuário existente",

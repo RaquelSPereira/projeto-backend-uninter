@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -26,6 +27,7 @@ public class ReceitaController {
     }
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('ADMIN','PROFISSIONAL')")
     @Operation(
             summary = "Criar receita",
             description = "Cria uma nova receita médica",
@@ -43,6 +45,7 @@ public class ReceitaController {
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','PROFISSIONAL')")
     @Operation(
             summary = "Buscar receita por ID",
             responses = {
@@ -74,6 +77,7 @@ public class ReceitaController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','PROFISSIONAL')")
     @Operation(
             summary = "Atualizar receita",
             description = "Atualiza os dados de uma receita existente",

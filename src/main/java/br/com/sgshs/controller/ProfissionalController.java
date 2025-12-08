@@ -101,7 +101,7 @@ public class ProfissionalController {
 
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN', 'PROFISSIONAL')")
-    @Operation(summary = "Atualiza uma consulta existente")
+    @Operation(summary = "Atualiza os dados de um profissional pelo ID")
     public ResponseEntity<ProfissionalSaude> atualizar(
             @PathVariable("id") Long id,
             @RequestBody ProfissionalSaudeDTO request
